@@ -339,6 +339,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/usb/etc
 
+# Thermal: QTI AIDL HAL (sdm660 sensor config in thermal-legacy-um), so the
+# framework sees CPU/GPU/skin temperatures and thermal status.
+# thermal-engine keeps doing the actual mitigation.
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/thermal-legacy-um
+
 # Vibrator: QTI AIDL HAL for the qti-haptics input driver
 # (the lineage-23.2 kernel enables INPUT_QTI_HAPTICS instead of QPNP_HAPTIC)
 $(call inherit-product, vendor/qcom/opensource/vibrator/vibrator-vendor-product.mk)

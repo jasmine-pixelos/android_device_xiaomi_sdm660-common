@@ -147,3 +147,8 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit the proprietary files
 include vendor/xiaomi/sdm660-common/BoardConfigVendor.mk
+
+# Thermal: the 4.19 kernel has no thermal generic netlink, use uevents
+SOONG_CONFIG_NAMESPACES += qti_thermal
+SOONG_CONFIG_qti_thermal += netlink
+SOONG_CONFIG_qti_thermal_netlink := false

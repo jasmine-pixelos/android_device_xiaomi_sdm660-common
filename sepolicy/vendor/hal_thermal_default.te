@@ -1,0 +1,5 @@
+# QTI thermal HAL sets trip points to get threshold uevents
+allow hal_thermal_default sysfs_thermal:dir r_dir_perms;
+allow hal_thermal_default sysfs_thermal:file rw_file_perms;
+# uevent monitor for threshold crossings (built without thermal netlink)
+allow hal_thermal_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
