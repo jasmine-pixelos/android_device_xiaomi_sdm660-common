@@ -2634,11 +2634,10 @@ case "$target" in
             echo 0 > /sys/module/lpm_levels/parameters/sleep_disabled
         esac
 
-        # Start cdsprpcd only for sdm660 and disable for sdm630 and sdm636
-        case "$soc_id" in
-            "317" | "324" | "325" | "326" )
-            start vendor.cdsprpcd
-        esac
+        # cdsprpcd is not started: with the 4.19 fastrpc driver its guest OS
+        # attach goes through the non-secure node and is refused
+        # ("untrusted app trying to attach to privileged DSP PD"), so it
+        # restarted every 100ms forever. LineageOS-wayne disables it too.
 
         #Apply settings for sdm630 and Tahaa
         case "$soc_id" in
