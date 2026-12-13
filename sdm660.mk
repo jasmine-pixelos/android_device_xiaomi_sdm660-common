@@ -343,9 +343,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/usb/etc
 
-# Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.legacy
+# Vibrator: QTI AIDL HAL for the qti-haptics input driver
+# (the lineage-23.2 kernel enables INPUT_QTI_HAPTICS instead of QPNP_HAPTIC)
+$(call inherit-product, vendor/qcom/opensource/vibrator/vibrator-vendor-product.mk)
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
