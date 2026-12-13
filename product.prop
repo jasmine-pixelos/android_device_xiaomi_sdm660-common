@@ -3,3 +3,6 @@ ro.charger.disable_init_blank=true
 
 # Radio
 ro.telephony.block_binder_thread_on_incoming_calls=false
+
+# eBPF: A16 netd/bpfloader want a newer kernel; 4.19 has the needed backports
+ro.bpf.kver_override=5.10.239
