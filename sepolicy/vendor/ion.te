@@ -1,0 +1,22 @@
+# Android 17 removed every ION rule from the platform policy (AOSP 9b2d37dc2,
+# "Remove ION sepolicy"), but the sdm660 blobs still allocate from /dev/ion
+# (qseecomd, keymaster, gatekeeper, camera, codecs, audio, display...).
+# These are the vendor-side rules that commit removed, restored as they were.
+allow tee ion_device:chr_file r_file_perms;
+allow mediacodec ion_device:chr_file rw_file_perms;
+allow hal_sensors_default ion_device:chr_file r_file_perms;
+
+allow hal_audio ion_device:chr_file r_file_perms;
+allow hal_camera ion_device:chr_file rw_file_perms;
+allow hal_cas ion_device:chr_file rw_file_perms;
+allow hal_codec2_server ion_device:chr_file r_file_perms;
+allow { hal_drm -coredomain } ion_device:chr_file rw_file_perms;
+allow hal_face ion_device:chr_file r_file_perms;
+allow hal_fingerprint ion_device:chr_file r_file_perms;
+allow hal_gatekeeper ion_device:chr_file r_file_perms;
+allow hal_graphics_allocator ion_device:chr_file r_file_perms;
+allow hal_graphics_composer ion_device:chr_file r_file_perms;
+allow hal_keymaster ion_device:chr_file r_file_perms;
+allow { hal_keymint_server -coredomain } ion_device:chr_file r_file_perms;
+allow hal_neuralnetworks_server ion_device:chr_file r_file_perms;
+allow hal_omx_server ion_device:chr_file rw_file_perms;

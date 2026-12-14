@@ -32,3 +32,6 @@ vendor/lib64/libril-qc-logger\.so               u:object_r:same_process_hal_file
 
 # Thermal
 /data/vendor/thermal(/.*)?                      u:object_r:thermal_data_file:s0
+
+# ION (Android 17 dropped it from the platform policy; our blobs still use it)
+/dev/ion                                        u:object_r:ion_device:s0

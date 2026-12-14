@@ -1,0 +1,21 @@
+# Android 17 removed every ION rule from the platform policy (AOSP 9b2d37dc2).
+# Framework processes still load sdm660 vendor libraries that open /dev/ion
+# (graphics, camera, media), so restore the platform-side rules as they were.
+allow adbd ion_device:chr_file rw_file_perms;
+allow { appdomain -isolated_app_all } ion_device:chr_file r_file_perms;
+allow bootanim ion_device:chr_file rw_file_perms;
+allow bufferhubd ion_device:chr_file r_file_perms;
+allow cameraserver ion_device:chr_file rw_file_perms;
+allow dumpstate ion_device:chr_file r_file_perms;
+allow fingerprintd ion_device:chr_file r_file_perms;
+allow fwk_bufferhub ion_device:chr_file r_file_perms;
+allow gatekeeperd ion_device:chr_file r_file_perms;
+allow gpuservice ion_device:chr_file r_file_perms;
+allow hal_codec2_client ion_device:chr_file r_file_perms;
+allow mediaserver ion_device:chr_file r_file_perms;
+allow rs ion_device:chr_file r_file_perms;
+allow shell ion_device:chr_file rw_file_perms;
+allow surfaceflinger ion_device:chr_file r_file_perms;
+allow system_server ion_device:chr_file r_file_perms;
+allow system_server sysfs_ion:file r_file_perms;
+allow zygote ion_device:chr_file r_file_perms;

@@ -210,6 +210,11 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_sdm660)
 
+# ION
+# Android 17 turned libion into no-op stubs. Our Qualcomm blobs (qseecomd, keymaster,
+# camera, ...) still allocate through /dev/ion, so use the real legacy implementation.
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \

@@ -28,3 +28,6 @@ genfscon sysfs /touchpanel                                      u:object_r:sysfs
 # Wakeup
 genfscon sysfs /devices/platform/soc/soc:fpc1020/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:hall_switch/wakeup u:object_r:sysfs_wakeup:s0
+
+# ION (Android 17 dropped it from the platform policy)
+genfscon sysfs /kernel/ion                                      u:object_r:sysfs_ion:s0
