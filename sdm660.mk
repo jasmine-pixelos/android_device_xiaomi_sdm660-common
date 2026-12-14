@@ -317,6 +317,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/lineage/interfaces/power-libperfmgr \
+    hardware/google/pixel/power-libperfmgr \
     hardware/xiaomi
 
 # Telephony
