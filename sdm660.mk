@@ -264,6 +264,11 @@ PRODUCT_PACKAGES += \
     libOmxVenc \
     libstagefrighthw
 
+# Android 17 Surface::disconnect clears the local generation number, so OMX
+# output buffers fail to attach in MediaCodec.setOutputSurface (generation
+# mismatch, EINVAL) and ExoPlayer apps (X/Twitter, Telegram) cannot play video.
+$(call soong_config_set_bool,stagefright,target_restore_surface_generation_after_reconnect,true)
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
