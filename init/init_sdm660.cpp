@@ -39,13 +39,14 @@ void check_device()
         heapminfree = "8m";
         heapmaxfree = "32m";
     } else if (sys.totalram > 3072ull * 1024 * 1024) {
-        // from - phone-xxhdpi-4096-dalvik-heap.mk
+        // phone-xxhdpi-4096-dalvik-heap.mk, with less free-heap slack per
+        // process: only ~3.6 GB is usable here and ~60 Java processes run
         heapstartsize = "8m";
         heapgrowthlimit = "256m";
         heapsize = "512m";
-        heaptargetutilization = "0.6";
-        heapminfree = "8m";
-        heapmaxfree = "16m";
+        heaptargetutilization = "0.75";
+        heapminfree = "2m";
+        heapmaxfree = "8m";
     } else {
         // from - phone-xhdpi-2048-dalvik-heap.mk
         heapstartsize = "8m";
