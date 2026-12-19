@@ -1,0 +1,16 @@
+# On user builds Qualcomm's policy only grants /dev/diag (diag_use) in
+# userdebug/eng, so these vendor daemons are denied when they probe it at
+# boot (~400 denials in the first minute, none afterwards, no CPU cost).
+# The access stays denied; this only keeps it out of the logs.
+dontaudit {
+    adpl
+    cnd
+    hal_graphics_composer_default
+    hal_imsrtp
+    hal_sensors_default
+    ims
+    netmgrd
+    qti
+    rild
+    sensors
+} diag_device:chr_file rw_file_perms;
