@@ -138,10 +138,13 @@
     <!-- Flag indicating if the speed up audio on mt call code should be executed -->
     <bool name="config_speed_up_audio_on_mt_calls">true</bool>
 
-    <!-- Default list of files pinned by the Pinner Service -->
+    <!-- Default list of files pinned by the Pinner Service.
+         Pin the compiled system_server code rather than whole framework.jar
+         (43 MB, its code runs from the pinned boot image) and services.jar
+         (29 MB): saves ~67 MB of unevictable RAM on this 4 GB device. -->
     <string-array translatable="false" name="config_defaultPinnerServiceFiles">
-        <item>"/system/framework/framework.jar"</item>
-        <item>"/system/framework/services.jar"</item>
+        <item>"/system/framework/oat/arm64/services.odex"</item>
+        <item>"/system/framework/oat/arm64/services.vdex"</item>
         <item>"/apex/com.android.art/javalib/core-oj.jar"</item>
         <item>"/apex/com.android.art/javalib/core-libart.jar"</item>
         <item>"/system_ext/priv-app/SystemUI/SystemUI.apk"</item>
