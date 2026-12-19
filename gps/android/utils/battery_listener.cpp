@@ -37,6 +37,7 @@
 #include <healthhalutils/HealthHalUtils.h>
 #include <hidl/HidlTransportSupport.h>
 #include <thread>
+#include <mutex>
 using android::hardware::interfacesEqual;
 using android::hardware::Return;
 using android::hardware::Void;
