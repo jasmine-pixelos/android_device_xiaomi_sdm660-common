@@ -50,13 +50,8 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     ('system_ext/lib64/lib-imscamera.so', 'system_ext/lib64/lib-imsvideocodec.so'): blob_fixup()
         .add_needed('libgui_shim.so'),
-    'vendor/bin/mlipayd@1.1': blob_fixup()
-        .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so'),
     'vendor/bin/pm-service': blob_fixup()
         .replace_needed('libutils.so', 'libutils-v33.so'),
-    ('vendor/lib64/libmlipay.so', "vendor/lib64/libmlipay@1.1.so"): blob_fixup()
-        .binary_regex_replace(b'/system/etc/firmware', b'/vendor/firmware\x00\x00\x00\x00')
-        .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so'),
     'vendor/lib64/libwvhidl.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
 }  # fmt: skip
