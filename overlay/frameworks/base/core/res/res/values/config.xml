@@ -271,4 +271,8 @@
     <string-array name="config_biometric_sensors" translatable="false" >
         <item>0:2:15</item> <!-- ID0:Fingerprint:Strong -->
     </string-array>
+    <!-- No blur: the Adreno 512 can't keep up. App launch blur (launcher scrim) ignores the
+         window blur setting, so turn it off here, together with the extra surface blurs. -->
+    <bool name="config_enableAppLaunchBlur">false</bool>
+    <bool name="config_enableBlurExpansion">false</bool>
 </resources>
